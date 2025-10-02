@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – Krishnammal Bakes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav><a href="index.html" class="back-link">← Back to Shop</a></nav>
+  </header>
+
+  <main>
+    <table id="cartTable">
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price (₹)</th><th>Subtotal (₹)</th></tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr><td colspan="3" class="total-label">Total</td><td id="cartTotal">0</td></tr>
+      </tfoot>
+    </table>
+
+    <h2>Personal Details</h2>
+    <form id="checkoutForm">
+      <label>Name <input name="name" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Phone <input type="tel" name="phone" required /></label>
+      <label>Address <textarea name="address" required></textarea></label>
+      <button type="submit">Place Order</button>
+    </form>
+  </main>
+
+  <footer>Need help? 📞 +91 98765 43210</footer>
+
+  <script>
+    // ---------- LOAD CART ----------
+    const cart = JSON.parse(localStorage.getItem("kb_cart") || "[]");
+    const tbody = document.querySelector("#cartTable tbody");
+    const totalCell = document.getElementById("cartTotal");
+
+    cart.forEach(item => {
+      const tr = tbody.insertRow();
+      tr.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.qty}</td>
+        <td>${item.price}</td>
+        <td>${item.price * item.qty}</td>`;
+    });
+    totalCell.textContent = cart.reduce((s, i) => s + i.qty * i.price, 0);
+
+    // ---------- PLACE ORDER ----------
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("🎉 Thank you! Your order has been received.");
+      localStorage.removeItem("kb_cart");
+      location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
+
